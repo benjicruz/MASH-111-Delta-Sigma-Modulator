@@ -1,4 +1,4 @@
-`timescale 1ps/1ps
+`timescale 1ns/1ps
 
 module M216A_TopModule_tb ();
 
@@ -19,7 +19,7 @@ module M216A_TopModule_tb ();
         .out        (out)
     );
 
-    always #2 clk = ~clk;
+    always #1 clk = ~clk;
 
     initial begin
         clk = 1'b1;
@@ -51,15 +51,25 @@ module M216A_TopModule_tb ();
     end
 
     parameter CYCLES = 10000000;
+    parameter DSM_CYCLES = CYCLES/2;
     initial begin
         #CYCLES;
         if (count > 0) begin
             average = (sum / 1.0) / count;
-            $display("Average output over %0d cycles = %0f", CYCLES, average);
+            $display("Average output over %0d cycles = %0f", DSM_CYCLES, average);
         end else begin
             $display("No changes whatsoever");
         end
         $stop;
+    end
+
+    //----------------------------------------------------------------
+    //     VCD Dump
+    //----------------------------------------------------------------
+    initial begin
+        $sdf_annotate("M216A_TopModule.sdf", dsm);
+        $dumpfile("M216A_TopModule.vcd");
+        $dumpvars;
     end
 
 endmodule

@@ -80,7 +80,7 @@ module M216A_TopModule (
         .d_out      (c3_o)
     );
 
-    assign stage1 = {{1'b0}, {c3}} - {{1'b0}, {c3_o}};
+    assign stage1 = $signed({{1'b0}, {c3}}) - $signed({{1'b0}, {c3_o}});
 
     // noise shaping stage 2
 
@@ -91,7 +91,7 @@ module M216A_TopModule (
         .d_out      (c2_o)
     );
 
-    assign stage2 = {{1{stage1[1]}}, {stage1}} + {{2'b0}, {c2_o}};
+    assign stage2 = $signed({{1{stage1[1]}}, {stage1}}) + $signed({{2'b0}, {c2_o}});
 
     // noise shaping stage 3
 
@@ -124,7 +124,7 @@ module M216A_TopModule (
 
     wire signed [3:0] out_f;
 
-    assign out_f = {{3'b0}, {c1_o2}} + {{1{stage3[2]}}, stage3};
+    assign out_f = $signed({{3'b0}, {c1_o2}}) + $signed({{1{stage3[2]}}, stage3});
 
     // noise shaping stage 5
 
